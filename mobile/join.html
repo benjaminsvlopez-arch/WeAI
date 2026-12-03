@@ -21,19 +21,57 @@
   </header>
 
   <main>
-    <section class="section" style="padding-top:22px">
-      <span class="eyebrow rise">Stay in the loop</span>
-      <h1 class="rise" style="margin-top:8px">Follow WeAI on LinkedIn.</h1>
-      <p class="rise" style="color:var(--muted)">Upcoming events, workshops and community news are posted on our LinkedIn page. Follow us so you do not miss the next one.</p>
+    <section class="hero follow-hero">
+      <canvas class="hero-canvas" data-particles aria-hidden="true"></canvas>
+      <span class="eyebrow">Stay in the loop</span>
+      <h1><span>Follow WeAI</span> <span class="grad">on LinkedIn.</span></h1>
 
-      <div class="chips rise" style="margin:14px 0 20px">
-        <span>Events &amp; mixers</span><span>AI workshops</span><span>Masterclasses</span><span>A voice</span>
-      </div>
+      <a id="follow-link" class="btn btn-coral follow-cta" href="https://www.linkedin.com/company/weainortheast" target="_blank" rel="noopener">Follow on LinkedIn</a>
+    </section>
 
-      <div class="form-wrap" style="display:flex;flex-direction:column;gap:14px">
-        <a id="follow-link" class="btn btn-navy" href="https://www.linkedin.com/company/weainortheast" target="_blank" rel="noopener">Follow WeAI on LinkedIn →</a>
-        <p style="font-size:.72rem;color:var(--muted);margin:0;text-align:center">Opens our LinkedIn page in a new tab.</p>
-        <a class="btn btn-coral" href="index.html" style="display:inline-flex;max-width:220px;margin:12px auto 0">Back to home</a>
+    <section class="section" style="padding-top:34px">
+      <span class="eyebrow rise">Quick quiz</span>
+      <h2 class="rise" style="margin-top:6px">Which pillar are you?</h2>
+      <p class="rise" style="color:var(--muted)">Three taps. No wrong answers.</p>
+
+      <div class="quiz rise" id="quiz">
+        <div class="q-step on">
+          <p class="q-q">It's Friday night. You'd rather…</p>
+          <div class="q-opts">
+            <button class="q-opt" data-p="connect" style="--c:var(--coral)">Meet people over a drink</button>
+            <button class="q-opt" data-p="upskill" style="--c:var(--orange)">Build something with AI</button>
+            <button class="q-opt" data-p="empower" style="--c:var(--cyan)">Help a friend land their first job</button>
+            <button class="q-opt" data-p="influence" style="--c:var(--purple)">Argue about where AI should go</button>
+          </div>
+        </div>
+        <div class="q-step">
+          <p class="q-q">Your ideal WeAI event looks like…</p>
+          <div class="q-opts">
+            <button class="q-opt" data-p="connect" style="--c:var(--coral)">A mixer with brand-new faces</button>
+            <button class="q-opt" data-p="upskill" style="--c:var(--orange)">A hands-on workshop, laptops open</button>
+            <button class="q-opt" data-p="empower" style="--c:var(--cyan)">A panel on real jobs and doors</button>
+            <button class="q-opt" data-p="influence" style="--c:var(--purple)">A table with councillors</button>
+          </div>
+        </div>
+        <div class="q-step">
+          <p class="q-q">You want to be known for…</p>
+          <div class="q-opts">
+            <button class="q-opt" data-p="connect" style="--c:var(--coral)">Bringing people together</button>
+            <button class="q-opt" data-p="upskill" style="--c:var(--orange)">Getting stuck in and getting it</button>
+            <button class="q-opt" data-p="empower" style="--c:var(--cyan)">Opening doors for others</button>
+            <button class="q-opt" data-p="influence" style="--c:var(--purple)">Having a voice that gets heard</button>
+          </div>
+        </div>
+
+        <div class="q-result" hidden>
+          <span class="eyebrow" style="color:var(--lime)">You're a</span>
+          <h3 class="q-name"></h3>
+          <p class="q-desc"></p>
+          <a class="btn btn-navy" href="https://www.linkedin.com/company/weainortheast" target="_blank" rel="noopener">Follow on LinkedIn →</a>
+          <button class="q-again" type="button">Try again</button>
+        </div>
+
+        <div class="q-progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
       </div>
     </section>
   </main>
@@ -41,7 +79,7 @@
   <nav class="tabbar" aria-label="Main">
     <span class="pill" aria-hidden="true"></span>
     <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-    <a href="pillars.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Pillars</a>
+    <a href="about.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></svg>About</a>
     <a href="join.html"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Follow</a>
   </nav>
 
