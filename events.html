@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <script src="js/route.js" data-view="desktop" data-mobile="mobile/index.html"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events · WeAI</title>
+  <meta name="description" content="WeAI events: what is coming next, and what we have already run, from our inaugural event to our networking evening.">
+  <meta name="theme-color" content="#1a1c38">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Events page: next-level teaser, rockets and past event cards */
+    .next-panel {
+      position: relative; overflow: hidden; border-radius: 36px; padding: clamp(40px, 6vw, 72px); text-align: center;
+      background: var(--navy); color: #d9dbee; box-shadow: 0 40px 80px -40px rgba(26, 28, 56, .6);
+    }
+    .next-panel h2 { color: var(--white); font-size: clamp(2.2rem, 5vw, 3.6rem); max-width: 18ch; margin: 18px auto 14px; }
+    .next-panel .typer { font-size: 1.25rem; font-weight: 700; color: #b9bcd6; min-height: 1.6em; margin: 0 0 30px; }
+    .next-panel .typed-txt { color: var(--white); }
+    .next-panel .caret-t { display: inline-block; width: 3px; height: 1.05em; margin-left: 3px; vertical-align: -.15em; background: var(--lime); animation: blink 1s steps(1) infinite; }
+    .next-panel .glow {
+      position: absolute; left: 50%; top: -120px; width: 620px; height: 620px; margin-left: -310px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(255, 94, 145, .4), rgba(138, 92, 245, .18) 45%, transparent 70%); animation: morph 14s ease-in-out infinite;
+    }
+    .next-panel .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, .08);
+      box-shadow: inset 0 0 0 1.5px rgba(163, 230, 53, .5); color: var(--lime); font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .next-panel .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); animation: blink 1.2s steps(1) infinite; }
+    .next-panel .ship { position: absolute; z-index: 1; pointer-events: none; opacity: 0; transform: rotate(-30deg); animation: ship-fly linear infinite; }
+    .next-panel .ship.rev { animation-name: ship-fly-rev; }
+    .next-panel .ship .body { fill: var(--white); }
+    .next-panel .ship .nose { fill: var(--coral); }
+    .next-panel .ship .fin { fill: var(--orange); }
+    .next-panel .ship .window { fill: var(--cyan); }
+    .next-panel .ship .flame { fill: var(--orange); }
+    .next-panel .ship .flame-in { fill: #ffe066; }
+    .next-panel .content { position: relative; z-index: 2; }
+    @keyframes ship-fly {
+      0% { transform: translate(-120px, 40px) rotate(-30deg) scale(.7); opacity: 0; }
+      8% { opacity: .5; }
+      30% { transform: translate(900px, -420px) rotate(-30deg) scale(1.3); opacity: .5; }
+      36%, 100% { transform: translate(900px, -420px) rotate(-30deg) scale(1.3); opacity: 0; }
+    }
+    @keyframes ship-fly-rev {
+      0% { transform: translate(120px, 40px) rotate(-150deg) scale(.7); opacity: 0; }
+      8% { opacity: .5; }
+      30% { transform: translate(-900px, -420px) rotate(-150deg) scale(1.3); opacity: .5; }
+      36%, 100% { transform: translate(-900px, -420px) rotate(-150deg) scale(1.3); opacity: 0; }
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .event-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
+    .ev-card {
+      position: relative; overflow: hidden; display: flex; flex-direction: column; border-radius: 30px; padding: clamp(28px, 3vw, 40px);
+      background: var(--white); box-shadow: 0 24px 50px -36px rgba(26, 28, 56, .5); --c: var(--coral);
+    }
+    .ev-card::before {
+      content: ""; position: absolute; right: -70px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: var(--c); opacity: .14;
+    }
+    .ev-card > * { position: relative; }
+    .ev-card .tag { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--c); display: inline-flex; align-items: center; gap: 8px; }
+    .ev-card .tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+    .ev-card .tag.dim { color: var(--purple); }
+    .ev-card h3 { font-size: clamp(1.8rem, 2.6vw, 2.4rem); margin: 12px 0 6px; }
+    .ev-card .when { color: var(--muted); font-weight: 600; margin: 0 0 22px; }
+    .ev-list { list-style: none; margin: 0 0 30px; padding: 0; display: grid; gap: 12px; }
+    .ev-list li {
+      display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 18px;
+      background: color-mix(in srgb, var(--c) 8%, white); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 25%, transparent);
+    }
+    .ev-list .ico {
+      flex: none; width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: var(--c); box-shadow: 0 10px 18px -10px var(--c);
+    }
+    .ev-list .ico svg { width: 21px; height: 21px; stroke: var(--white); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ev-list small { display: block; font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+    .ev-list b { display: block; font-size: 1.02rem; color: var(--navy); line-height: 1.3; }
+    .ev-card .btn { align-self: flex-start; margin-top: auto; }
+    .ev-card .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+    .ev-card.locked { background: var(--navy); color: #d9dbee; }
+    .ev-card.locked h3 { color: var(--white); }
+    .ev-card.locked .when { color: #b9bcd6; }
+    .ev-card.locked .ev-list li { background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .1); }
+    .ev-card.locked .ev-list b { color: var(--white); }
+    .ev-card.locked .ev-list small { color: var(--c); }
+    .ev-card.locked .btn-ghost { color: var(--white); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35); }
+
+    @media (max-width: 860px) {
+      .event-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="index.html" aria-label="WeAI home"><img src="assets/logo.png" alt="WeAI logo"></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="pillars.html">Pillars</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="events.html" aria-current="page">Events</a></li>
+        <li><a class="nav-cta" href="community.html#join">Follow us</a></li>
+      </ul>
+      <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <canvas class="canvas-bg" data-particles aria-hidden="true"></canvas>
+      <svg class="deco d1" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF9437" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>
+      <span class="deco d2" style="width:18px;height:18px;border-radius:50%;background:#A3E635"></span>
+      <div class="container">
+        <span class="eyebrow">Events</span>
+        <h1 style="margin-top:18px">We're planning something big.</h1>
+        <p class="lead">We've held fireside chats, panels, keynote speeches, networking events, workshops and many, many more. This next one is next level.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="next-panel reveal">
+          <span class="glow" aria-hidden="true"></span>
+          <svg class="ship" style="top:18%;left:0;width:90px" viewBox="0 0 64 26" aria-hidden="true"><path class="flame" d="M15 9L0 13 15 17Z"/><path class="flame-in" d="M15 11L6 13 15 15Z"/><path class="fin" d="M20 6L12 0 16 6ZM20 20L12 26 16 20Z"/><rect class="body" x="16" y="6" width="32" height="14" rx="7"/><path class="nose" d="M46 6Q60 13 46 20Z"/><circle class="window" cx="36" cy="13" r="3.2"/></svg>
+          <svg class="ship rev" style="top:64%;right:0;width:70px;animation-duration:12s;animation-delay:-5s" viewBox="0 0 64 26" aria-hidden="true"><path class="flame" d="M15 9L0 13 15 17Z"/><path class="flame-in" d="M15 11L6 13 15 15Z"/><path class="fin" d="M20 6L12 0 16 6ZM20 20L12 26 16 20Z"/><rect class="body" x="16" y="6" width="32" height="14" rx="7"/><path class="nose" d="M46 6Q60 13 46 20Z"/><circle class="window" cx="36" cy="13" r="3.2"/></svg>
+          <div class="content">
+            <span class="pill"><i></i>Coming soon</span>
+            <h2>This next one is <span class="grad">next level.</span></h2>
+            <p class="typer" data-text="Watch this space…"><span class="typed-txt">Watch this space…</span><span class="caret-t" aria-hidden="true"></span></p>
+            <a class="btn btn-light" href="community.html#join">Be the first to know <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Our events so far</span>
+          <h2>Two nights worth remembering.</h2>
+        </div>
+
+        <div class="event-grid">
+          <article class="ev-card reveal" style="--c:var(--coral)">
+            <span class="tag"><i></i>Watch now</span>
+            <h3>Our inaugural event</h3>
+            <p class="when">1 Oct · Sage, Cobalt Business Park</p>
+            <ul class="ev-list">
+              <li style="--c:var(--coral)"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.4 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></svg></span><span><small>Keynote</small><b>Dame Chi Onwurah MP</b></span></li>
+              <li style="--c:var(--orange)"><span class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><small>Fireside Q&amp;A</small><b>Kerry Sinclair, EVP IT at Sage</b></span></li>
+              <li style="--c:var(--cyan)"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c.6-2.6 2.6-4 6-4s5.4 1.4 6 4M10 20c.6-2.6 2.6-4 6-4s5.4 1.4 6 4"/></svg></span><span><small>Panel</small><b>Careers, confidence &amp; AI</b></span></li>
+              <li style="--c:var(--purple)"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 10.6l6.8-3.2M8.6 13.4l6.8 3.2"/></svg></span><span><small>Networking</small><b>Lunch, demos &amp; the region's people</b></span></li>
+            </ul>
+            <a class="btn btn-primary" href="https://lnkd.in/p/eaUnCK7Q" target="_blank" rel="noopener">Watch the video <span class="arrow">→</span></a>
+          </article>
+
+          <article class="ev-card locked reveal" style="--c:var(--cyan);--d:.1s">
+            <span class="tag dim"><i></i>Video coming soon</span>
+            <h3>Networking evening</h3>
+            <p class="when">26 Nov · Accenture's office, Cobalt Business Park</p>
+            <ul class="ev-list">
+              <li style="--c:var(--purple)"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 10.6l6.8-3.2M8.6 13.4l6.8 3.2"/></svg></span><span><small>Networking</small><b>Career-defining relationships, pizza and drinks</b></span></li>
+              <li style="--c:var(--cyan)"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span><small>Demos</small><b>Hands-on demo stands, buzzing all night</b></span></li>
+              <li style="--c:var(--orange)"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.4 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></svg></span><span><small>In the room</small><b>Mo Chowdry, Programme Manager, NE AI Growth Zone</b></span></li>
+            </ul>
+            <a class="btn btn-ghost" href="#" aria-disabled="true">Video coming soon</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="container">
+        <div class="cta-band reveal-scale">
+          <h2>Want to be in the room next time?</h2>
+          <p>Follow us on LinkedIn for what's next, or join the community and be first to know.</p>
+          <div class="btn-row">
+            <a class="btn btn-light" href="community.html#join">Follow us <span class="arrow">→</span></a>
+            <a class="btn" style="color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)" href="about.html">Who we are</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container foot-grid">
+      <div>
+        <span class="foot-logo"><img src="assets/logo.png" alt="WeAI"></span>
+        <p style="margin-top:18px;max-width:36ch">An early careers-led AI network, born in the North East AI Growth Zone.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="pillars.html">Pillars</a></li><li><a href="community.html">Community</a></li><li><a href="events.html">Events</a></li></ul>
+      </div>
+      <div>
+        <h4>Get involved</h4>
+        <ul><li><a href="community.html#join">Follow us</a></li><li><a href="community.html#partners">Partner with us</a></li></ul>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© <span data-year></span> WeAI</span>
+      <span>Shaped by Early Careers, for Early Careers.</span>
+    </div>
+    <span class="foot-big" aria-hidden="true">WeAI</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Watch this space… types itself out and loops
+    (function () {
+      var typed = document.querySelector(".typed-txt");
+      if (!typed) return;
+      var text = document.querySelector(".typer").dataset.text;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { typed.textContent = text; return; }
+      var n = text.length, dir = -1;
+      (function step() {
+        n += dir;
+        typed.textContent = text.slice(0, n);
+        var wait = dir < 0 ? 45 : 90;
+        if (n === text.length && dir > 0) { dir = -1; wait = 2200; }
+        else if (n === 0) { dir = 1; wait = 500; }
+        setTimeout(step, wait);
+      })();
+    })();
+  </script>
+</body>
+</html>
