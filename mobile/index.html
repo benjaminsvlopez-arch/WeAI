@@ -49,25 +49,72 @@
     </div>
 
     <section class="section">
-      <div class="section-head rise"><div><span class="eyebrow">Coming up</span><h2 style="margin-top:6px">Upcoming events.</h2></div></div>
-      <div class="soon rise" id="soon">
+      <div class="section-head rise"><div><span class="eyebrow">Upcoming</span><h2 style="margin-top:6px">We're planning something big.</h2></div></div>
+      <div class="next rise" id="next">
+        <span class="next-glow" aria-hidden="true"></span>
+        <svg class="bg-ship" viewBox="0 0 64 26" aria-hidden="true" style="top:20%;width:54px;animation-duration:5s">
+          <path class="flame" d="M15 9L0 13 15 17Z"/><path class="flame-in" d="M15 11L6 13 15 15Z"/>
+          <path class="fin" d="M20 6L12 0 16 6ZM20 20L12 26 16 20Z"/>
+          <rect class="body" x="16" y="6" width="32" height="14" rx="7"/>
+          <path class="nose" d="M46 6Q60 13 46 20Z"/>
+          <circle class="window" cx="36" cy="13" r="3.2"/>
+        </svg>
+        <svg class="bg-ship rev" viewBox="0 0 64 26" aria-hidden="true" style="top:66%;left:auto;right:0;width:40px;animation-duration:7.5s;animation-delay:-3.5s">
+          <path class="flame" d="M15 9L0 13 15 17Z"/><path class="flame-in" d="M15 11L6 13 15 15Z"/>
+          <path class="fin" d="M20 6L12 0 16 6ZM20 20L12 26 16 20Z"/>
+          <rect class="body" x="16" y="6" width="32" height="14" rx="7"/>
+          <path class="nose" d="M46 6Q60 13 46 20Z"/>
+          <circle class="window" cx="36" cy="13" r="3.2"/>
+        </svg>
         <span class="soon-tag"><i></i>Coming soon</span>
-        <div class="ticker" aria-hidden="true">
-          <div class="ticker-track">
-            <span>Bold</span><span>Next-gen</span><span>AI-powered</span><span>Early careers</span><span>Shaped by you</span><span>Big reveal</span><span>Stay tuned</span><span>Game-changing</span>
-            <span>Bold</span><span>Next-gen</span><span>AI-powered</span><span>Early careers</span><span>Shaped by you</span><span>Big reveal</span><span>Stay tuned</span><span>Game-changing</span>
-          </div>
+        <h3>This next one is <span class="grad">next level.</span></h3>
+        <p class="typer" data-text="Watch this space…"><span class="typed-txt">Watch this space…</span><span class="caret-t" aria-hidden="true"></span></p>
+        <div class="launch" id="launch" role="slider" tabindex="0" aria-label="Slide to launch: see past events" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="lt-fill" aria-hidden="true"></span>
+          <span class="lt-label">Slide to launch: past events</span>
+          <span class="lt-knob" aria-hidden="true"><svg viewBox="0 0 64 26"><path class="flame" d="M15 9L0 13 15 17Z"/><path class="flame-in" d="M15 11L6 13 15 15Z"/><path class="fin" d="M20 6L12 0 16 6ZM20 20L12 26 16 20Z"/><rect class="body" x="16" y="6" width="32" height="14" rx="7"/><path class="nose" d="M46 6Q60 13 46 20Z"/><circle class="window" cx="36" cy="13" r="3.2"/></svg></span>
         </div>
-        <p class="soon-kicker">Press and hold to reveal</p>
-        <button class="hold" type="button" aria-label="Press and hold to reveal what is coming">
-          <span class="pulse" aria-hidden="true"></span><span class="pulse p2" aria-hidden="true"></span>
-          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="54"/><circle class="fill" cx="60" cy="60" r="54"/></svg>
-          <span class="soon-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M5.6 5.6l2.1 2.1M18.4 5.6l-2.1 2.1M3 13h3M18 13h3"/><path d="M7 17a5 5 0 0 1 10 0"/></svg></span>
-        </button>
-        <div class="reveal">
-          <strong>Something big is coming.</strong>
-          <p>We're planning something big. We've held fireside chats, panels, keynote speeches, networking events, workshops and many, many more. This next one is next level. Watch this space…</p>
-          <a class="btn btn-coral" href="join.html">Be the first to know</a>
+      </div>
+
+      <div class="past" id="past" aria-hidden="true">
+        <div class="past-inner" role="dialog" aria-modal="true" aria-label="Past events">
+          <span class="past-grab" aria-hidden="true"></span>
+          <button class="past-x" type="button" aria-label="Close past events">×</button>
+          <p class="past-intro">Our events so far.</p>
+
+          <div class="past-row">
+          <a class="evc big" href="https://lnkd.in/p/eaUnCK7Q" target="_blank" rel="noopener">
+            <span class="evc-poster" aria-hidden="true"><span class="vid-play sm"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+            <span class="evc-body">
+              <span class="evc-tag"><i></i>Watch now</span>
+              <strong>Our inaugural event</strong>
+              <small>1 Oct · Sage, Cobalt Business Park</small>
+              <span class="hits-label">What we've done</span>
+              <span class="hits">
+                <span class="hit" style="--c:var(--coral)"><span class="hit-ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.4 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></svg></span><span class="hit-txt"><small>Keynote</small><b>Dame Chi Onwurah MP</b></span></span>
+                <span class="hit" style="--c:var(--orange)"><span class="hit-ico"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="hit-txt"><small>Fireside Q&amp;A</small><b>Kerry Sinclair, EVP IT at Sage</b></span></span>
+                <span class="hit" style="--c:var(--cyan)"><span class="hit-ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c.6-2.6 2.6-4 6-4s5.4 1.4 6 4M10 20c.6-2.6 2.6-4 6-4s5.4 1.4 6 4"/></svg></span><span class="hit-txt"><small>Panel</small><b>Careers, confidence &amp; AI</b></span></span>
+                <span class="hit" style="--c:var(--purple)"><span class="hit-ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 10.6l6.8-3.2M8.6 13.4l6.8 3.2"/></svg></span><span class="hit-txt"><small>Networking</small><b>Lunch, demos &amp; the region's people</b></span></span>
+              </span>
+            </span>
+          </a>
+
+          <div class="evc big locked" aria-disabled="true">
+            <span class="evc-poster" aria-hidden="true"><span class="vid-play sm off"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span></span>
+            <span class="evc-body">
+              <span class="evc-tag dim">Video coming soon</span>
+              <strong>Networking evening</strong>
+              <small>26 Nov · Accenture's office, Cobalt Business Park</small>
+              <span class="hits-label">The night</span>
+              <span class="hits">
+                <span class="hit" style="--c:var(--purple)"><span class="hit-ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 10.6l6.8-3.2M8.6 13.4l6.8 3.2"/></svg></span><span class="hit-txt"><small>Networking</small><b>Career-defining relationships, pizza and drinks</b></span></span>
+                <span class="hit" style="--c:var(--cyan)"><span class="hit-ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span class="hit-txt"><small>Demos</small><b>Hands-on demo stands, buzzing all night</b></span></span>
+                <span class="hit" style="--c:var(--orange)"><span class="hit-ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.4 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></svg></span><span class="hit-txt"><small>In the room</small><b>Mo Chowdry, Programme Manager, NE AI Growth Zone</b></span></span>
+              </span>
+            </span>
+          </div>
+          </div>
+          <div class="row-dots" aria-hidden="true"><i class="on"></i><i></i></div>
         </div>
       </div>
     </section>
