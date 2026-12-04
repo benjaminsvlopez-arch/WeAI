@@ -378,16 +378,13 @@ button.evc:active { transform: scale(.97); }
 }
 .past.open .past-inner { transform: none; }
 .past-grab { display: block; width: 44px; height: 5px; margin: 0 auto 14px; border-radius: 5px; background: var(--line); }
-.past-x {
-  position: absolute; right: 14px; top: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--navy); color: var(--white);
-  font-size: 1.3rem; line-height: 1; cursor: pointer;
-}
+.past-inner { overscroll-behavior: contain; }
 .past-inner > * { opacity: 0; transform: translateY(16px); transition: opacity .5s var(--ease), transform .6s var(--ease); }
 .past.open .past-inner > * { opacity: 1; transform: none; }
-.past.open .past-inner > :nth-child(3) { transition-delay: .12s; }
-.past.open .past-inner > :nth-child(4) { transition-delay: .22s; }
-.past.open .past-inner > :nth-child(5) { transition-delay: .32s; }
-.past-inner > .past-grab, .past-inner > .past-x { transition: none; }
+.past.open .past-inner > :nth-child(2) { transition-delay: .12s; }
+.past.open .past-inner > :nth-child(3) { transition-delay: .22s; }
+.past.open .past-inner > :nth-child(4) { transition-delay: .32s; }
+.past-inner > .past-grab { transition: none; }
 .past-intro { color: var(--navy); font-size: 1.4rem; font-weight: 800; letter-spacing: -.02em; margin: 4px 0 12px; }
 .past-row {
   display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;

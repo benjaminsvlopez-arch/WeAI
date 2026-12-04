@@ -210,9 +210,39 @@
       setTimeout(() => row.scrollTo({ left: 40, behavior: "smooth" }), 600);
       setTimeout(() => row.scrollTo({ left: 0, behavior: "smooth" }), 1200);
     };
-    $(".past-x", past).addEventListener("click", () => setPast(false));
     past.addEventListener("click", (e) => { if (e.target === past) setPast(false); });
     addEventListener("keydown", (e) => { if (e.key === "Escape" && past.classList.contains("open")) setPast(false); });
+
+    // Drag the sheet down to close it. The drag only starts when the sheet is scrolled to the top
+    // and the gesture is mostly vertical, so the events row still swipes sideways.
+    const sheet = $(".past-inner", past);
+    let sx = 0, sy = 0, sdy = 0, sAxis = null, sDrag = false, sT = 0;
+    sheet.addEventListener("touchstart", (e) => {
+      sDrag = sheet.scrollTop <= 0;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; sdy = 0; sAxis = null; sT = Date.now();
+    }, { passive: true });
+    sheet.addEventListener("touchmove", (e) => {
+      if (!sDrag) return;
+      const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+      if (sAxis === null) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        sAxis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      }
+      if (sAxis !== "y" || dy <= 0 || sheet.scrollTop > 0) { sDrag = false; return; }
+      sdy = dy;
+      sheet.style.transition = "none";
+      sheet.style.transform = `translateY(${dy}px)`;
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    const endSheet = () => {
+      if (sdy === 0) { sDrag = false; return; }
+      const close = sdy > 120 || (sdy > 40 && sdy / Math.max(1, Date.now() - sT) > 0.5);
+      sdy = 0; sDrag = false;
+      sheet.style.transition = ""; sheet.style.transform = "";  // CSS takes over: closes or snaps back
+      if (close) setPast(false);
+    };
+    sheet.addEventListener("touchend", endSheet);
+    sheet.addEventListener("touchcancel", endSheet);
 
     const knob = $(".lt-knob", launch), fill = $(".lt-fill", launch), label = $(".lt-label", launch);
     const travel = () => launch.clientWidth - knob.offsetWidth - 8;
